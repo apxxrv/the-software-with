@@ -6,13 +6,11 @@ import { format } from "date-fns"
 import { notFound } from "next/navigation"
 
 interface ArticlePageProps {
-  params: {
-    slug: string
-  }
+  params: Promise<{ slug: string }>
 }
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
-  const article = await getArticleBySlug(params.slug)
+  const article = await getArticleBySlug((await params).slug)
 
   if (!article) {
     notFound()

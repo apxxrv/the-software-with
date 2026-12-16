@@ -6,14 +6,14 @@ import { format } from "date-fns"
 import { Button } from "@/components/ui/button"
 import { Play, Download } from "lucide-react"
 import { PortableText } from "@portabletext/react"
+import { notFound } from "next/navigation"
 
 interface PodcastPageProps {
-  params: {
-    slug: string
-  }
+  params: Promise<{ slug: string }>
 }
 
 export default async function PodcastPage({ params }: PodcastPageProps) {
+  if (!sanityClient) notFound()
   const podcast = await sanityClient.fetch(
     `
     *[_type == "podcast" && slug.current == $slug][0] {
@@ -33,12 +33,12 @@ export default async function PodcastPage({ params }: PodcastPageProps) {
     }
   `,
     {
-      slug: params.slug,
+      slug: (await params).slug,
     },
   )
 
   if (!podcast) {
-    return <div>Podcast not found</div>
+    notFound()
   }
 
   const formattedDate = podcast.publishedAt ? format(new Date(podcast.publishedAt), "MMMM d, yyyy") : ""

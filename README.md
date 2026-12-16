@@ -1,11 +1,6 @@
+# The Software With
 
----
-
-## 🖥️ Screenshots
-
-<!-- Add your own screenshots here -->
-![Homepage](public/screenshot-home.png)
-![Article Page](public/screenshot-article.png)
+A Next.js prototype for a tech publication covering articles, podcasts and events. The profile and newsletter flows are still in development. Supabase and Sanity need to be configured separately.
 
 ---
 
@@ -19,7 +14,7 @@
 
 2. **Install dependencies:**
    ```bash
-   npm install
+   npm ci
    ```
 
 3. **Set up environment variables:**
@@ -27,8 +22,9 @@
      ```
      NEXT_PUBLIC_SUPABASE_URL=your-supabase-url
      NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
-     SANITY_PROJECT_ID=your-sanity-project-id
-     SANITY_DATASET=production
+     NEXT_PUBLIC_SANITY_PROJECT_ID=your-sanity-project-id
+     NEXT_PUBLIC_SANITY_DATASET=production
+     NEXT_PUBLIC_SITE_URL=http://localhost:3000
      ```
 
 4. **Run the development server:**
@@ -62,7 +58,7 @@
 
 ## 📝 License
 
-[MIT](LICENSE)
+MIT
 
 ---
 
