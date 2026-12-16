@@ -4,6 +4,8 @@ import { createServerClient } from "@/lib/supabase"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 
+export const dynamic = "force-dynamic"
+
 export default async function AdminLayout({
   children,
 }: {
@@ -17,7 +19,7 @@ export default async function AdminLayout({
   } = await supabase.auth.getSession()
 
   if (!session) {
-    redirect("/admin/login")
+    redirect("/auth/signin")
   }
 
   return (

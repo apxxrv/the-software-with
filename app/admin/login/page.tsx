@@ -16,7 +16,6 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const router = useRouter()
-  const supabase = createBrowserClient()
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -24,6 +23,7 @@ export default function LoginPage() {
     setError(null)
 
     try {
+      const supabase = createBrowserClient()
       const { error } = await supabase.auth.signInWithPassword({
         email,
         password,

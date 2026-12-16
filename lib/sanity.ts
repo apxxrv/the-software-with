@@ -9,11 +9,12 @@ export const config = {
 }
 
 // Set up the client for fetching data
-export const sanityClient = createClient(config)
+export const sanityClient = config.projectId ? createClient(config) : null
 
 // Helper function for generating image URLs
-const builder = imageUrlBuilder(sanityClient)
+const builder = sanityClient && imageUrlBuilder(sanityClient)
 
 export function urlFor(source: any) {
+  if (!builder) throw new Error('Set NEXT_PUBLIC_SANITY_PROJECT_ID to load images')
   return builder.image(source)
 }
